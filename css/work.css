@@ -663,38 +663,80 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 /* 9. Testimonial */
 .case-quote { background: var(--paper); color: var(--paper-ink); }
 .case-quote .section-label { color: color-mix(in srgb, var(--paper-ink) 60%, transparent); border-color: color-mix(in srgb, var(--paper-ink) 20%, transparent); }
-.quote { margin: clamp(40px, 6vw, 96px) 0 0; }
-.quote__text { margin: 0; }
+.quote {
+  position: relative;
+  max-width: 900px;
+  margin: clamp(36px, 5vw, 72px) auto 0;
+  padding: clamp(28px, 4.5vw, 60px);
+  border-radius: 28px;
+  background: color-mix(in srgb, #fff 55%, var(--paper));
+  border: 1px solid color-mix(in srgb, var(--paper-ink) 10%, transparent);
+  box-shadow: 0 24px 60px -32px color-mix(in srgb, var(--paper-ink) 35%, transparent);
+}
+.quote__mark {
+  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: normal;
+  font-size: clamp(4rem, 7vw, 6rem);
+  line-height: .7;
+  height: .45em;
+  color: var(--accent);
+}
+.quote__text { margin: 0; max-width: none; }
 .quote__text p {
   margin: 0;
-  font-family: var(--w-serif);
-  font-size: clamp(2rem, 4.6vw, 4.5rem);
-  line-height: 1.04;
-  letter-spacing: -.02em;
-  max-width: 22ch;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  max-width: 46ch;
   text-wrap: pretty;
 }
 .quote__by {
-  display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline;
-  margin-top: clamp(32px, 4vw, 56px);
-  padding-top: 18px;
-  border-top: 1px solid color-mix(in srgb, var(--paper-ink) 20%, transparent);
+  display: flex; align-items: center; gap: 16px;
+  margin-top: clamp(28px, 3.5vw, 40px);
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in srgb, var(--paper-ink) 12%, transparent);
 }
-.quote__name { font-family: var(--w-serif); font-style: italic; font-size: var(--fs-h3, 1.6rem); }
-.quote__by .mono { color: color-mix(in srgb, var(--paper-ink) 60%, transparent); }
+.quote__avatar { width: 56px; height: 56px; flex: none; border-radius: 50%; object-fit: contain; background: #fff; padding: 3px; border: 1px solid color-mix(in srgb, var(--paper-ink) 12%, transparent); }
+.quote__who { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.quote__name { font-family: var(--font-sans); font-weight: 600; font-size: 1.05rem; }
+.quote__by .mono { font-size: .75rem; color: color-mix(in srgb, var(--paper-ink) 60%, transparent); }
 
 /* 10. Outcome */
+.case-outcome__grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 5fr) 7fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.case-outcome__aside {
+  display: flex; flex-direction: column; gap: 28px;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+.case-outcome__id { display: flex; align-items: center; gap: 16px; }
+.case-outcome__logo { width: 56px; height: 56px; flex: none; border-radius: 14px; object-fit: cover; }
+.case-outcome__name { margin: 0 0 6px; font-size: 1.35rem; font-weight: 600; letter-spacing: -.01em; }
 .case-outcome__text {
-  font-family: var(--w-serif);
-  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
-  line-height: 1.1;
-  letter-spacing: -.015em;
-  max-width: 30ch;
-  margin: clamp(40px, 5vw, 72px) 0 0 auto;
+  margin: 0;
+  max-width: 34ch;
   text-wrap: pretty;
 }
-.case-outcome__links { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: flex-end; margin-top: 40px; }
-.case-outcome__links a { color: inherit; }
+.case-outcome__grid .case-outcome__text { font-size: clamp(1.2rem, 1.9vw, 1.75rem); line-height: 1.45; }
+.case-outcome__links { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 860px) {
+  .case-outcome__grid { grid-template-columns: 1fr; }
+  .case-outcome__text { max-width: none; }
+}
+@media (max-width: 600px) {
+  .quote { border-radius: 20px; }
+  .case-outcome__links .btn { width: 100%; }
+}
 
 /* 11. Next project */
 .case-next {
