@@ -333,6 +333,14 @@
   /* ======================================================================
      CASE STUDY
      ====================================================================== */
+  function linkBtn(l) {
+    var u = safeUrl(l.url);
+    var ext = isExternal(u);
+    return '<a class="btn case-btn" href="' + esc(u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' data-magnetic>' +
+      (l.icon ? '<img class="case-btn__icon" src="' + esc(l.icon) + '" alt="" width="18" height="18" aria-hidden="true">' : '') +
+      esc(l.label || 'Visit') + (ext ? ' ↗' : '') + '</a>';
+  }
+
   function sectionLabel(idx, title, meta) {
     return '<div class="section-label"><span class="idx">(' + esc(idx) + ')</span><span>' + esc(title) + '</span><span class="meta">' + esc(meta || '') + '</span></div>';
   }
@@ -414,11 +422,7 @@
               return '<div class="case-meta__item"><dt class="mono">' + esc(m[0]) + '</dt><dd>' + val + '</dd></div>';
             }).join('') +
           '</dl>' +
-          (links.length ? '<div class="case-hero__links" data-reveal>' + links.map(function (l) {
-            var u = safeUrl(l.url);
-            var ext = isExternal(u);
-            return '<a class="btn case-btn" href="' + esc(u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' data-magnetic>' + (l.icon ? '<img class="case-btn__icon" src="' + esc(l.icon) + '" alt="" width="18" height="18" aria-hidden="true">' : '') + esc(l.label || 'Visit') + (ext ? ' ↗' : '') + '</a>';
-          }).join('') + '</div>' : '') +
+          (links.length ? '<div class="case-hero__links" data-reveal>' + links.map(linkBtn).join('') + '</div>' : '') +
         '</div>' +
       '</section>';
 
@@ -533,9 +537,13 @@
     if (tm && tm.quote) {
       html += '<section class="case-section section--paper case-quote"><div class="container">' +
         sectionLabel(n(), 'In their words', tm.role || '') +
-        '<figure class="quote">' +
-          '<blockquote class="quote__text"><p data-split>“' + esc(tm.quote) + '”</p></blockquote>' +
-          '<figcaption class="quote__by" data-reveal><span class="quote__name">' + esc(tm.name || '') + '</span>' + (tm.role ? '<span class="mono">' + esc(tm.role) + '</span>' : '') + '</figcaption>' +
+        '<figure class="quote" data-reveal>' +
+          '<span class="quote__mark" aria-hidden="true">“</span>' +
+          '<blockquote class="quote__text"><p>' + esc(tm.quote) + '</p></blockquote>' +
+          '<figcaption class="quote__by">' +
+            (tm.photo ? '<img class="quote__avatar" src="' + esc(tm.photo) + '" alt="" width="56" height="56" loading="lazy" decoding="async">' : '') +
+            '<span class="quote__who"><span class="quote__name">' + esc(tm.name || '') + '</span>' + (tm.role ? '<span class="mono">' + esc(tm.role) + '</span>' : '') + '</span>' +
+          '</figcaption>' +
         '</figure>' +
       '</div></section>';
     }
@@ -544,11 +552,16 @@
     if (p.outcome) {
       html += '<section class="case-section case-outcome"><div class="container">' +
         sectionLabel(n(), 'Outcome', p.statusLabel || '') +
-        '<p class="case-outcome__text" data-reveal>' + esc(p.outcome) + '</p>' +
-        (links.length ? '<div class="case-outcome__links" data-reveal>' + links.map(function (l) {
-          var u = safeUrl(l.url); var ext = isExternal(u);
-          return '<a class="link-line mono" href="' + esc(u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l.label || 'Visit') + (ext ? ' ↗' : '') + '</a>';
-        }).join('') + '</div>' : '') +
+        '<div class="case-outcome__grid">' +
+          '<div class="case-outcome__aside" data-reveal>' +
+            '<div class="case-outcome__id">' +
+              (p.logo ? '<img class="case-outcome__logo" src="' + esc(p.logo) + '" alt="" width="56" height="56" loading="lazy" decoding="async">' : '') +
+              '<div><p class="case-outcome__name">' + esc(p.name) + '</p>' + statusHtml(p) + '</div>' +
+            '</div>' +
+            (links.length ? '<div class="case-outcome__links">' + links.map(linkBtn).join('') + '</div>' : '') +
+          '</div>' +
+          '<p class="case-outcome__text" data-reveal>' + esc(p.outcome) + '</p>' +
+        '</div>' +
       '</div></section>';
     }
 
