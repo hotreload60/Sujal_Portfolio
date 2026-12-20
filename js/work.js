@@ -417,7 +417,7 @@
           (links.length ? '<div class="case-hero__links" data-reveal>' + links.map(function (l) {
             var u = safeUrl(l.url);
             var ext = isExternal(u);
-            return '<a class="btn case-btn" href="' + esc(u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' data-magnetic>' + esc(l.label || 'Visit') + (ext ? ' ↗' : '') + '</a>';
+            return '<a class="btn case-btn" href="' + esc(u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' data-magnetic>' + (l.icon ? '<img class="case-btn__icon" src="' + esc(l.icon) + '" alt="" width="18" height="18" aria-hidden="true">' : '') + esc(l.label || 'Visit') + (ext ? ' ↗' : '') + '</a>';
           }).join('') + '</div>' : '') +
         '</div>' +
       '</section>';

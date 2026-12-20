@@ -85,7 +85,7 @@ Every project has its own case study page at `project.html?p=<slug>`, generated 
     </td>
     <td valign="top">
       <img src="images/projects/springone/logo.png" width="36" align="left" alt="">
-      <b>SpringOne</b><br>
+      <b><a href="https://play.google.com/store/apps/details?id=com.springclinic.springone">SpringOne</a></b><br>
       <sub>Patient care app for a skin &amp; hair clinic — records, queue and WhatsApp follow-ups.</sub>
     </td>
   </tr>

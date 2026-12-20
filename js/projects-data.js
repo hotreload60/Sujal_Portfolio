@@ -237,8 +237,8 @@ window.PROJECTS = [
     tagline: 'Smart patient care for skin & hair clinics.',
     kind: 'Client project',
     client: 'Springs Skin and Cosmetology Laser Clinic',
-    status: 'building',
-    statusLabel: 'Closed testing on Play Store',
+    status: 'live',
+    statusLabel: 'Live on Play Store',
     year: '2026',
     role: 'Full-stack & mobile engineering',
     platforms: ['Android', 'Web'],
@@ -248,7 +248,7 @@ window.PROJECTS = [
     featured: true,
     order: 6,
     metrics: [],
-    summary: 'SpringOne is a clinic app built for Springs Skin and Cosmetology Laser Clinic (Spring Clinic). Patients, the doctor’s queue and WhatsApp follow-ups live in one simple app, backed by a web platform for campaigns, reviews and analytics. It is currently in closed testing on the Play Store.',
+    summary: 'SpringOne is a clinic app built for Springs Skin and Cosmetology Laser Clinic (Spring Clinic). Patients, the doctor’s queue and WhatsApp follow-ups live in one simple app, backed by a web platform for campaigns, reviews and analytics. It is now live on the Google Play Store.',
     problem: 'A busy skin and hair clinic was managing patients, waiting queues, treatment history and follow-ups across paper files, phones and WhatsApp. Important details like drug allergies were easy to miss.',
     solution: 'I built a mobile app for the front desk and doctor, plus a web platform for the clinic team. Every patient has a full history, the live queue is visible at a glance, and follow-ups, campaigns and review requests run automatically.',
     features: [
@@ -266,13 +266,13 @@ window.PROJECTS = [
       { step: 'Shadow', text: 'Watched how the front desk and doctor really work through a clinic day.' },
       { step: 'Design', text: 'Designed a calm, simple UI around the queue and the patient file.' },
       { step: 'Build', text: 'Built the mobile app and the web platform on one shared backend.' },
-      { step: 'Test', text: 'Running closed testing with the clinic team before public launch.' }
+      { step: 'Launch', text: 'Tested it with the clinic team, then launched it publicly on the Play Store.' }
     ],
-    outcome: 'SpringOne is in closed testing on the Play Store, with the clinic team using it day to day. It replaces paper files and scattered chats with one place for every patient.',
+    outcome: 'SpringOne is live on the Google Play Store, with the clinic team using it day to day. It replaces paper files and scattered chats with one place for every patient.',
     gallery: ['images/projects/springone/1.jpg', 'images/projects/springone/2.jpg', 'images/projects/springone/3.jpg', 'images/projects/springone/4.jpg'],
     cover: 'images/projects/springone/cover.jpg',
     links: [
-      { label: 'Play Store (closed testing)', url: 'https://play.google.com/store/apps/details?id=com.springclinic.springone' }
+      { label: 'Get it on Google Play', url: 'https://play.google.com/store/apps/details?id=com.springclinic.springone', icon: 'images/icons/brand/playconsole.svg' }
     ],
     testimonial: {
       quote: 'SpringOne put our patient records, the doctor’s queue and WhatsApp follow-ups in one simple app. Our team uses it every day, and Sujal understood how a clinic actually runs.',
