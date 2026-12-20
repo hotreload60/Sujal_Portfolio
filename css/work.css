@@ -404,6 +404,7 @@ html:not(.menu-open) body.nav-on-hero .nav .nav__logo .dot { background: var(--h
   .case-meta__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 .case-hero__links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(28px, 4vw, 48px); }
+.case-btn__icon { width: 18px; height: 18px; flex: none; display: block; }
 .case-hero .btn { color: var(--t); border-color: currentColor; }
 .case-hero .btn:hover, .case-hero .btn:focus-visible { color: var(--c); }
 .case-hero .btn::before, .case-hero .btn::after { background-color: var(--t); }
