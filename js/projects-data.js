@@ -52,8 +52,8 @@ window.PROJECTS = [
       { step: 'Launch', text: 'Published on npm and pub.dev and launched the dashboard at fireota.creoai.in.' }
     ],
     outcome: 'FireOTA is live with its dashboard, docs and open-source SDKs. The npm CLI and React Native SDK have passed 2,000 downloads each, and the Flutter plugin scores the full 160/160 pub.dev points.',
-    gallery: ['images/projects/fireota/architecture.webp', 'images/projects/fireota/agents.jpg', 'images/projects/fireota/storage.jpg', 'images/projects/fireota/comparison.jpg', 'images/projects/fireota/docs.jpg'],
-    cover: 'images/projects/fireota/cover.jpg',
+    gallery: ['images/projects/fireota/architecture.webp', 'images/projects/fireota/hero.jpg', 'images/projects/fireota/storage.jpg', 'images/projects/fireota/comparison.jpg', 'images/projects/fireota/docs.jpg'],
+    cover: 'images/projects/fireota/hero.jpg',
     links: [
       { label: 'Visit FireOTA', url: 'https://fireota.creoai.in' },
       { label: 'npm · @fireota/cli', url: 'https://www.npmjs.com/package/@fireota/cli' },
@@ -348,7 +348,7 @@ window.PROJECTS = [
     color: '#3A2E1F',
     textOnColor: '#F2EFE9',
     featured: false,
-    order: 10,
+    order: 12,
     metrics: [],
     summary: 'CoachIQ is a proof of concept I am building at Dynamisch LLP, where I work as a Junior Software Engineer. The goal is to test whether an AI assistant can make coaching smarter and easier to scale before it becomes a full product.',
     problem: 'Coaching depends on time and attention, which are hard to scale. The team wanted to know quickly whether AI could help — without committing to a full build first.',
@@ -436,7 +436,7 @@ window.PROJECTS = [
     color: '#14304A',
     textOnColor: '#F2EFE9',
     featured: false,
-    order: 11,
+    order: 13,
     metrics: [
       { value: 3, suffix: '', label: 'Published packages' },
       { value: 160, suffix: '/160', label: 'pub.dev points each' },
@@ -483,7 +483,7 @@ window.PROJECTS = [
     color: '#5B3A22',
     textOnColor: '#F2EFE9',
     featured: false,
-    order: 12,
+    order: 10,
     metrics: [
       { value: 60, suffix: '%+', label: 'Less manual work' }
     ],
@@ -531,7 +531,7 @@ window.PROJECTS = [
     color: '#2F3034',
     textOnColor: '#F2EFE9',
     featured: false,
-    order: 13,
+    order: 11,
     metrics: [],
     summary: 'WebTestPro is an AI web-testing platform that checks a website for performance, SEO, accessibility and security issues. I built it as a college project — from the interface to the automated testing pipeline.',
     problem: 'Testing a website properly takes many tools and a lot of time. Reports are long and technical, and teams often do not know what to fix first.',
